@@ -1,0 +1,2 @@
+# RELATIONAL_GEOMETRY_LAB
+RELATIONAL GEOMETRY LAB for openai to do some fun math
