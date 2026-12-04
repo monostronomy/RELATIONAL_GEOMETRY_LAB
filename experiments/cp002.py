@@ -1,9 +1,9 @@
-"""Reproduce EXP-002 with Python 3.10+ and the standard library. SPDX-License-Identifier: MIT."""
+"""Reproduce EXP-002 with Python 3.11+ and the standard library. SPDX-License-Identifier: MIT."""
 
 from collections.abc import Callable
 from itertools import combinations, combinations_with_replacement
 import json
-from math import exp, sqrt
+from math import exp, isclose, sqrt, ulp
 import platform
 
 Points = tuple[complex, ...]
@@ -121,7 +121,9 @@ def collective_flow() -> list[dict[str, object]]:
         offset = abs(points[3] - centroid(points[:3]))
         edge_errors = [abs(x - y) - 1.5 for x, y in combinations(points[:3], 2)]
         gap = sum(e**2 for e in edge_errors) / 6 + 3 * offset**2 / 8
-        assert abs(gap - (inertia / 2 - width + 9 / 8)) < 2e-15
+        # Direct energy subtraction loses precision on the scale of the terms being canceled.
+        roundoff = 32 * ulp(max(inertia / 2, width, 9 / 8))
+        assert abs(gap - (inertia / 2 - width + 9 / 8)) <= roundoff
         assert gap < last_gap
         assert abs((points[3] - centroid(start)) - (start[3] - centroid(start))*exp(-time)) < 1e-9
         last_gap = gap
@@ -135,6 +137,7 @@ def collective_flow() -> list[dict[str, object]]:
 def cubic_witness() -> list[dict[str, float]]:
     rows = []
     prediction = 72 - 48 * ROOT3
+    symmetric_ratios = []
     for magnitude in (0.04, 0.02, 0.01, 0.005, 0.0025, 0.00125):
         scaled = []
         for sign in (-1, 1):
@@ -149,7 +152,13 @@ def cubic_witness() -> list[dict[str, float]]:
             rows.append(dict(step=step, pair_gap=pair_gap, collective_gap=collective_gap,
                              cubic_ratio=scaled[-1]))
         # Symmetric averaging cancels the fourth-order contamination in the ratio.
-        assert abs(sum(scaled) / 2 - prediction) < 160 * magnitude**2
+        symmetric_ratios.append(sum(scaled) / 2)
+    # The leading truncation error after averaging is quadratic in the step.
+    # Each halving should more than halve that error over the sampled steps.
+    errors = [abs(ratio - prediction) for ratio in symmetric_ratios]
+    assert all(fine < coarse / 2 for coarse, fine in zip(errors, errors[1:]))
+    extrapolated = (4 * symmetric_ratios[-1] - symmetric_ratios[-2]) / 3
+    assert isclose(extrapolated, prediction, rel_tol=1e-6)
     return rows
 
 
