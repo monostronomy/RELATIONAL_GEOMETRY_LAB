@@ -64,6 +64,8 @@ RGL uses this work as a starting point, alongside established results in convex 
 
 ## Initial research state
 
+**Current checkpoint.** CP-002 proves that four free planar labels can settle into an equilateral triangle with the fourth at its center under a collective-width objective. A scale-matched six-pair objective has a cubic saddle at the same shape. [Proofs and next question](CHECKPOINT.md)
+
 The founding research ledger records checkpoint **CP-001**. The following are starting results and baseline constructions, not claims of unprecedented mathematics.
 
 | ID      | Finding                                                                                                                | Status at CP-001                                      |
@@ -76,7 +78,7 @@ The founding research ledger records checkpoint **CP-001**. The following are st
 
 The initial model's failure to sustain nontrivial geometry is retained as a constraint on subsequent investigations. R-004 motivates the examination of collective interactions, but does not establish that collective prices contain information beyond the complete Euclidean distance matrix or that they automatically generate stability.
 
-**Next investigation:** Develop and challenge candidate model M-002, examining whether collective informational constraints, competing interactions, or conservation mechanisms can support nontrivial persistent geometry. Investigate the role of imposed scales and compare against ordinary pairwise models. Preserve negative results as well as successful constructions.
+**Question carried forward from CP-001:** Can collective informational constraints, competing interactions, or conservation mechanisms support nontrivial persistent geometry? CP-002 resolves a four-site instance of M-002 and records where the global shape selection question remains open.
 
 See the [research ledger](relational_geometry_research_ledger.md) for definitions, assumptions, derivations, limitations, and reproduction code. Later checkpoints may supersede the initial research state summarized here.
 

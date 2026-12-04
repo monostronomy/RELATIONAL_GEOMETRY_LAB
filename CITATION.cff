@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite Relational Geometry Lab, the result or experiment ID, and the commit used."
+title: "Relational Geometry Lab"
+authors:
+  - name: "Relational Geometry Lab contributors"
+repository-code: "https://github.com/monostronomy/RELATIONAL_GEOMETRY_LAB"
