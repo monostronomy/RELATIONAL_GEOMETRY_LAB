@@ -1,0 +1,2 @@
+# Apply the lab's release cooldown when resolving future Python packages.
+exclude-newer = "7 days"

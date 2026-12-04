@@ -1,6 +1,6 @@
 # Relational Geometry Lab — Research Ledger
 
-Version: 0.1.1 | Checkpoint: CP-001 | 2026-12-04
+Founding version: 0.1.1 | Latest checkpoint: [CP-002](CHECKPOINT.md) | 2026-12-04
 
 This document is the portable working state, not a publication or a claim of original mathematics. Keep the source paper alongside it. The research name and initial model are provisional choices made for this first exploration.
 
@@ -200,3 +200,12 @@ Next best action: build M-002 (Q-003) with competing collective label costs or a
 ### Continuation prompt for any new session
 
 > Continue the Relational Geometry Lab from the attached research ledger and source paper. Read the current checkpoint, then the entries it references. Preserve identifiers and distinctions between imported facts, derived results, conjectures, experiments, and speculation. Do not recreate missing work from memory or repeat completed work without reason. Pursue the next tractable question by deriving a result, finding a counterexample, or running a reproducible experiment. Check relevant literature before novelty claims. Record all substantive changes and update the checkpoint, including failures and unresolved assumptions. Explain results in plain language alongside the mathematics. You may make clearly labeled provisional modeling choices; do not present those choices as physical laws or proven facts.
+
+## 10. CP-002 cycle index
+
+The [standalone checkpoint](CHECKPOINT.md) supersedes CP-001 as the continuation point. The original proofs and run remain above.
+
+- [M-002, DEF-005 and DEF-006](models/M-002.md) define the width objective, pair baseline and interpolation, with sources SRC-004 and SRC-005.
+- [R-005 through R-008, CE-001 and FAIL-004](proofs/CP-002.md) record the extremal classification, local stability, stationary rhombi, cubic saddle and energy crossing.
+- [REV-001 and EXP-002](reviews/CP-002.md) record the founding audit, independent mathematical passes, computations, limitations and raw-data links.
+- [Q-005](CHECKPOINT.md) asks when the triangle first loses global optimality among all planar shapes.
