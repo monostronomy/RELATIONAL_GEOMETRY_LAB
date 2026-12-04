@@ -1,0 +1,20 @@
+Relational Geometry Lab
+
+Contributors grant the following licenses for their original contributions,
+to the extent they hold the applicable rights.
+
+* MIT (LICENSES/MIT.txt) covers original software, simulations, source code
+  for interactive applications and visualizations, and Lean formalizations.
+* Creative Commons Attribution 4.0 International (LICENSES/CC-BY-4.0.txt)
+  covers original research writing, written proofs, explanatory figures,
+  documentation and the research ledger. Credit the named contributors and
+  Relational Geometry Lab, identify changes, and retain the license reference.
+* CC0 1.0 Universal (LICENSES/CC0-1.0.txt) applies to original experimental
+  datasets the project designates for unrestricted reuse.
+
+Each path above contains the full terms. For mixed files, original executable
+examples follow MIT and accompanying original prose follows CC BY 4.0.
+Specific file notices and upstream terms govern the portions they identify.
+Third-party materials retain their original terms. See THIRD_PARTY_NOTICES.md.
+These grants concern rights in the contributions. Mathematical facts, ideas
+and equations as such remain available independently of these licenses.
