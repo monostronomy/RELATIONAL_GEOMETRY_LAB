@@ -17,6 +17,20 @@ The laboratory is an experiment in both mathematics and the process of mathemati
 
 The aim is not to defend a predetermined theory. It is to discover what becomes mathematically possible when these ideas are investigated together.
 
+## Current research · CP-005 · December 5, 2026
+
+In a four-site planar model, a wave can change the geometry that determines its own frequency. A circulating field contracts a triangle and holds it there. A standing field makes the triangle expand and contract twice per wave cycle. The model assumes a distance-dependent spring law. The separate question of which informational rules select a Euclidean geometry remains open. [Equations and exact solutions](models/M-003.md)
+
+| Question | What the lab found |
+| --- | --- |
+| Can the waves survive perturbations? | Circulating waves are orbitally stable at every finite amplitude. For small standing waves, all 24 linear Floquet multipliers have modulus one. Perturbations that conserve energy and both angular momenta to first order stay bounded. [Circulating waves](proofs/CP-005-amplitude.md) · [Standing waves](proofs/CP-005-standing.md) · [Linear stability](proofs/CP-005-floquet.md) |
+| How do four sites switch between a triangle with a central site and a square? | In the competing width-and-pair model, the shapes exchange global optimality at pair weight $t_*\approx0.737399$. At the tie, the least energy rise between them is about $0.0177475$. The barrier kite has one unstable shape direction. Following it downhill in one direction reaches the triangle, and in the other reaches the square. All trajectories from distinct sites converge to a single labeled stationary configuration. [Transition](proofs/CP-003.md) · [Barrier](proofs/CP-004.md) · [Downhill paths](proofs/CP-005-destinations.md) · [Convergence](proofs/CP-005-convergence.md) |
+| How much geometry do tensor prices determine? | A compatible four-party functional can give wire distances that fail the Euclidean test. Even when the distances fit in the plane, two compatible systems can agree on every wire and every three-site shared-label price and disagree on the four-site label. Its price gap is exactly the interior site's weight in the example. [Non-Euclidean example](proofs/CP-005-prices.md) · [Euclidean criterion and four-site price gap](proofs/CP-005-realization.md) |
+
+**Open question Q-018.** Will a small standing wave remain close to its orbit after a finite perturbation that breaks triangle symmetry? The two modes that shear the triangle stay in exact $1:1$ resonance. Nearby sheared states can have the same energy and angular momenta as the standing wave. The next calculation asks how those shear modes interact beyond linear order. [Resonance and obstruction](proofs/CP-005-floquet.md#r-026--the-shear-modes-stay-in-exact-resonance) · [Research handoff](HANDOFF.md)
+
+CP-005 answers Q-004 and Q-007 through Q-017 within the stated models. The written proofs, independent reviews and 15 standard-library tests cover different parts of the evidence. The full proofs have yet to be checked in a proof assistant. [Checkpoint by question](CHECKPOINT.md) · [Review and reproduction instructions](reviews/CP-005.md) · [Checkpoint history](CHANGELOG.md)
+
 ## Research direction
 
 ```mermaid
@@ -62,9 +76,7 @@ The spectral price is a mathematical invariant. It is not a measured physical en
 
 RGL uses this work as a starting point, alongside established results in convex geometry, distance reconstruction, spectral graph theory, and interacting dynamical systems. The full source proof has not been independently audited by this project.
 
-## Initial research state
-
-**Current checkpoint.** CP-005 constructs a four-site model in which a wave changes the triangle that supports it. A circulating wave holds the triangle at an amplitude-dependent radius. A standing wave makes the radius oscillate twice per field cycle. A separate tensor example shows that identical finite wire distances and three-site shared-label prices can give different four-site prices. The mechanisms that select a Euclidean spectral flat remain open. [Results, proofs and open questions](CHECKPOINT.md)
+## Founding results · CP-001
 
 The founding research ledger records checkpoint **CP-001**. The following are starting results and baseline constructions, not claims of unprecedented mathematics.
 
@@ -76,11 +88,7 @@ The founding research ledger records checkpoint **CP-001**. The following are st
 | R-004   | Four-site common-label prices cannot universally be represented as a fixed linear combination of pairwise wire prices. | Derived; elementary consequence of the mean-width law |
 | EXP-001 | A numerical experiment illustrates the collapse of a three-site geometry under M-001.                                  | Computational experiment                              |
 
-The initial model's failure to sustain nontrivial geometry is retained as a constraint on subsequent investigations. R-004 motivates the examination of collective interactions, but does not establish that collective prices contain information beyond the complete Euclidean distance matrix or that they automatically generate stability.
-
-**Question carried forward from CP-001:** Can collective informational constraints, competing interactions, or conservation mechanisms support nontrivial persistent geometry? CP-002 gives a locally attracting triangle in M-002. CP-003 determines exactly when that triangle also minimizes globally.
-
-See the [research ledger](relational_geometry_research_ledger.md) for definitions, assumptions, derivations, limitations, and reproduction code. Later checkpoints may supersede the initial research state summarized here.
+Pure attraction in M-001 drove the sites to a single point. CP-002 added a reward for hull width and obtained a locally attracting triangle with a fourth site at its center. CP-003 and CP-004 established when it competes with a square and what it costs to move between the shapes. For R-004 the sites lie on a Euclidean spectral flat, where the wire table determines the hull width. CP-005 also studies finite tensor systems that lack this extra structure. [Founding ledger](relational_geometry_research_ledger.md) · [Width dynamics](proofs/CP-002.md) · [Checkpoint history](CHANGELOG.md)
 
 ## Research integrity
 
@@ -118,47 +126,22 @@ The repository, rather than any single conversation or AI model, is the authorit
 
 Maintain stable identifiers for definitions, sources, models, results, conjectures, experiments, failures, and checkpoints. Record dependencies explicitly so that corrections to an earlier result can be propagated to subsequent work.
 
-Use `CHECKPOINT.md` as the compact entry point for a new research session. Update it after each substantive research cycle with current objectives, accepted working assumptions, relevant results, unresolved questions, and exact paths to supporting material. Preserve historical checkpoints and decisions through version control.
+The checkpoint indexes the current results and their assumptions. Each completed cycle also updates the current-research section of this README with the finding, its scope, the evidence and the next open question. The ledger and version history preserve earlier decisions. [Checkpoint](CHECKPOINT.md) · [Ledger](relational_geometry_research_ledger.md)
 
-The intended repository layout is below. The project may begin with the README and research ledger alone, expanding this structure as research accumulates.
-
-```text
-relational-geometry-lab/
-├── README.md
-├── AGENTS.md
-├── RESEARCH_CHARTER.md
-├── RESEARCH_INTEGRITY.md
-├── CHECKPOINT.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── CITATION.cff
-├── SECURITY.md
-├── LICENSE
-├── LICENSES/
-│   ├── MIT.txt
-│   ├── CC-BY-4.0.txt
-│   └── CC0-1.0.txt
-├── THIRD_PARTY_NOTICES.md
-├── relational_geometry_research_ledger.md
-├── sources/
-├── foundations/
-├── models/
-├── proofs/
-├── conjectures/
-├── counterexamples/
-├── experiments/
-├── data/
-├── visualizations/
-├── reviews/
-├── failures/
-└── speculation/
-```
+| To find | Start here |
+| --- | --- |
+| Model definitions and assumptions | [Models](models/) |
+| Derivations, proofs and counterexamples | [Proofs](proofs/) |
+| Source checks and independent reviews | [Reviews](reviews/) |
+| Executable experiments, saved outputs and regression checks | [Experiments](experiments/) · [Data](data/) · [Tests](tests/) |
 
 ### Continue the research
 
-Read the current checkpoint, consult the relevant source and dependency files, and choose a bounded research question. Develop a construction, attempt a proof, investigate a counterexample, or run a reproducible experiment. Review the result critically, record its limitations, and update the checkpoint.
+Read the checkpoint and handoff for the specific open question, proof dependencies and restart commands. Contributors can reproduce the local research suite from the repository root with Python 3.11 or later. [Handoff](HANDOFF.md) · [Operating instructions](AGENTS.md)
 
-If the standalone checkpoint has not yet been created, begin with CP-001 in the founding research ledger. Follow `AGENTS.md` once the agent operating instructions have been installed.
+~~~sh
+python3 -m unittest discover -s tests -v
+~~~
 
 ## Human-directed, AI-assisted research
 

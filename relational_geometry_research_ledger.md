@@ -236,5 +236,6 @@ CP-002 continued the founding checkpoint with four-site competing interactions.
 | Q-015 · resolved | R-023 identifies the triangle and the square as the two destinations of the barrier kite's unstable manifold. [Branches and root certificate](proofs/CP-005-destinations.md) |
 | Q-016 · resolved near zero amplitude | R-024 constructs periodic scalar standing waves and computes their frequency and geometric response. [Shooting proof](proofs/CP-005-standing.md) |
 | Q-017 · resolved at the linear level near zero amplitude | R-025 determines the full centered Floquet spectrum's stability and identifies three neutral drift directions. [Floquet proof](proofs/CP-005-floquet.md) |
+| Q-018 · partial | R-026 proves an exact $1:1$ resonance of the two shear modes. FAIL-005 excludes the direct fixed-spin energy-minimum argument. Nonlinear orbital stability is open. [Proof and counterexample to isolation](proofs/CP-005-floquet.md#r-026--the-shear-modes-stay-in-exact-resonance) |
 
 REV-004 records independent mathematical review, reproducible checks and the scope of SRC-010 to SRC-016. Q-018 asks about nonlinear orbital stability of the standing waves. FAIL-003 remains open for a law selecting the Euclidean spectral input. [Review record](reviews/CP-005.md) · [Current checkpoint](CHECKPOINT.md)
