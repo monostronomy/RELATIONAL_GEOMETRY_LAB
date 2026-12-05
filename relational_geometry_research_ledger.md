@@ -1,6 +1,6 @@
 # Relational Geometry Lab — Research Ledger
 
-Founding version: 0.1.1 | Latest checkpoint: [CP-003](CHECKPOINT.md) | 2026-12-05
+Founding version: 0.1.1 | Latest checkpoint: [CP-004](CHECKPOINT.md) | 2026-12-05
 
 This document is the portable working state, not a publication or a claim of original mathematics. Keep the source paper alongside it. The research name and initial model are provisional choices made for this first exploration.
 
@@ -214,4 +214,10 @@ CP-002 continued the founding checkpoint with four-site competing interactions.
 
 - **Q-005 · resolved.** R-009 bounds the reward for every four-site planar configuration at the crossing, with equality only for the two reference shapes at positive inertia. R-010 gives every global minimizer for the full interpolation, including the pure pair endpoint. [Proof](proofs/CP-003.md)
 - **REV-002, SRC-006 to SRC-008.** Independent mathematical review checked the hull cases, degeneracies and equality. The pure pair triangle saddle and square optimum have prior formulations in metric multidimensional scaling. [Review, sources and run record](reviews/CP-003.md)
-- **Q-006 · open.** Bound the least energy rise along a continuous path between the two minimizing shapes at the crossing. [Current checkpoint](CHECKPOINT.md) · [First calculation](HANDOFF.md)
+- **Q-006** asked for the least energy rise along a continuous path between the two minimizing shapes at the crossing. See CP-004 below.
+
+## 12. CP-004 cycle index
+
+- **Q-006 · resolved.** DEF-007 defines the barrier after optimizing scale. R-011 proves the least cost of touching the hull boundary. R-012 proves the exact barrier of $0.0177474839317\ldots$ and constructs a path attaining it at a convex kite. [Proof and coordinates](proofs/CP-004.md)
+- **REV-003, SRC-009.** Independent research contexts checked the minimax argument and equality conditions. The numerical enclosures have a standard-library rational certificate. [Review and source](reviews/CP-004.md) · [Certificate](tests/test_cp004.py)
+- **Q-007 · open.** Determine the Hessian signature and unstable directions of the critical kite at its optimal scale. [Current checkpoint](CHECKPOINT.md) · [First calculation](HANDOFF.md)

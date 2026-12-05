@@ -1,13 +1,13 @@
-# Restart from CP-003
+# Restart from CP-004
 
-Read [the checkpoint](CHECKPOINT.md) and [R-009 and R-010](proofs/CP-003.md). Q-005 is settled for four free planar sites, including the hull boundaries. Below the crossing the triangle with its central fourth site minimizes. Only that shape and the square tie at the crossing. Above it the square minimizes.
+Read [CHECKPOINT.md](CHECKPOINT.md) and [R-012](proofs/CP-004.md). Q-006 is complete. An exact algebraic expression gives the energy barrier between the equilateral triangle with its center and the square. An optimal crossing passes through a convex kite with unequal vertical heights. [Review and numerical enclosures](reviews/CP-004.md)
 
-**Next question · Q-006.** Bound the energy barrier at $t_*$. Work with continuous paths of centered unit-inertia shapes joining the triangle and center to a square. Allow either orientation and any labeling at the endpoints. Along a path $x(s)$ the best energy after scaling each configuration is $-F_{t_*}(x(s))^2/2$. The barrier is the infimum over paths of their maximum energy above $-3/2$.
+**Next question · Q-007.** At $t_*$, what are the signs of the Hessian eigenvalues at this kite? Determine whether it has exactly one unstable shape direction, and which deformations raise or lower the energy.
 
-1. Construct a continuous path and bound its maximum energy. If coordinates are linearly interpolated before normalization, check that their inertia stays positive.
-2. Bound the reward where a site first leaves the triangle interior. The triangle proof gives explicit bounds for barycentric support of size one or two. Account for a degenerate outer triangle at first exit.
-3. Record both bounds and their gap. An optimal path requires a matching lower bound over all paths.
+1. Use the unique root $\eta$ from R-012 to reconstruct the four sites, center them, normalize inertia to one and multiply by their unit-inertia reward to obtain the optimal scale.
+2. Work inside the strict convex chamber. Verify stationarity of the full objective and compute its second variation. Remove translations, identify the rotation and radial modes, and split the remaining four-dimensional shape space using reflection symmetry.
+3. Certify the signs, including any additional zero modes. Compare the unstable directions with the path through the kite.
 
-The model and the static energy allow coincident sites. A continuous path of configurations for Q-006 requires no choice of a gradient-flow continuation at a collision. [M-002](models/M-002.md) · [Independent review and source scope](reviews/CP-003.md)
+The active model assumes planar Euclidean distances, width and the calibrated M-002 objective. The local calculation takes place in a smooth region of that objective. [M-002](models/M-002.md)
 
-In the Relational Geometry Lab checkout on VPS3, verify the branch with `git status --short --branch` and replay the numerical baseline with `python3 -m unittest discover -s tests -v`. CP-003 itself is an analytic proof.
+In the Relational Geometry Lab checkout on VPS3, run `git status --short --branch` and `python3 -m unittest discover -s tests -v`. The suite includes the CP-004 rational inequalities and the CP-002 numerical replay.
