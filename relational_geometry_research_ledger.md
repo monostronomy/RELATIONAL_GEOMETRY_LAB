@@ -239,3 +239,20 @@ CP-002 continued the founding checkpoint with four-site competing interactions.
 | Q-018 · partial | R-026 proves an exact $1:1$ resonance of the two shear modes. FAIL-005 excludes the direct fixed-spin energy-minimum argument. Nonlinear orbital stability is open. [Proof and counterexample to isolation](proofs/CP-005-floquet.md#r-026--the-shear-modes-stay-in-exact-resonance) |
 
 REV-004 records independent mathematical review, reproducible checks and the scope of SRC-010 to SRC-016. Q-018 asks about nonlinear orbital stability of the standing waves. FAIL-003 remains open for a law selecting the Euclidean spectral input. [Review record](reviews/CP-005.md) · [Current checkpoint](CHECKPOINT.md)
+
+## 14. CP-006 cycle index
+
+| Question | Outcome in the four-site Hamiltonian M-003 |
+| --- | --- |
+| Q-018 · partial | R-027 lifts the quarter-turn shear resonance for nonzero small amplitude. The two shear modes remain locked to each other. All-time stability is proved within an invariant family, and finite-time bounds hold for unrestricted centered disturbances. General all-time stability remains open. [Detuning](proofs/CP-006-detuning.md) |
+| Q-019 · resolved | R-029 computes nonzero twist of the radial return map and proves all-time orbital stability for equilateral fixed-polarization perturbations. [Twist and trapping curves](proofs/CP-006-twist.md) |
+| Q-020 · resolved | R-030 obtains a lower bound proportional to $\delta^{-8}$ on the confinement time for every sufficiently small nonzero amplitude and general disturbance of size $\delta$, including changes of the integrals. [First general bound](proofs/CP-006-confinement.md) |
+| Q-021 · resolved at leading nonlinear order | R-028 computes the two quartic shear coefficients at equilibrium. R-031 obtains their fixed-energy standing-wave return counterparts with scalar polarization and zero spatial spin. [Equilibrium quartic](proofs/CP-006-shear.md) · [Return quartic](proofs/CP-006-section.md) |
+| Q-022 · resolved | R-032 extends all-time stability to the equilateral, collective-field family with varying polarization and both spins. [Reduction and stability](proofs/CP-006-polarization.md) |
+| Q-023 · resolved to second order | R-033 computes the shifts of all five distinct positive half-return phases. [Coefficients and derivation](proofs/CP-006-other-phases.md) |
+| Q-024 · resolved | R-034 obtains every prescribed polynomial confinement time by shrinking the amplitude range. Outside a countable dense set a fixed amplitude works for all prescribed powers. [Quantifiers and resonance set](proofs/CP-006-arbitrary-order.md) |
+| Q-025 · resolved | R-035 bounds nonzero integer combinations of the five phases away from integers by an amplitude-dependent inverse power for almost every small amplitude, for each exponent greater than 33. [Small divisors](proofs/CP-006-small-divisors.md) |
+| Q-026 · resolved | R-036 proves confinement for at least $\exp(c_A\delta^{-1/70})$ time in both directions at almost every sufficiently small fixed amplitude. [Analytic normalization](proofs/CP-006-effective.md) |
+| Q-027 · open | Which nonlinear terms survive at the exceptional waves with rational shear phase, and what do their coefficients imply for the dynamics? [Explicit family and first calculation](HANDOFF.md) |
+
+REV-005 records independent derivations and the scope of SRC-017 to SRC-020. EXP-003 measures all five shifts at four amplitudes and two resolutions. The mathematical time bounds come from the return-map estimates. [Review and experiment](reviews/CP-006.md) · [Raw data](data/EXP-003.json) · [Current checkpoint](CHECKPOINT.md)
