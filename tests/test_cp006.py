@@ -10,6 +10,47 @@ from experiments import cp002, cp006
 
 
 class StandingWaveDetuning(unittest.TestCase):
+    def test_triplet_invariance_under_full_physical_hessian(self) -> None:
+        def physical_forces(points: cp002.Points, fields: cp002.Points) -> cp002.Points:
+            center = cp002.centroid(points)
+            unit_descent = cp002.triangle_field(points)
+            spatial = []
+            internal = []
+            for i, point in enumerate(points):
+                attraction = center - point
+                width_force = unit_descent[i] - attraction
+                spatial.append(attraction + (2 / sqrt(3)) * width_force - sum(
+                    (point - other) * abs(fields[i] - fields[j])**2
+                    for j, other in enumerate(points)
+                ))
+                internal.append(-sum(
+                    (1 + abs(point - other)**2) * (fields[i] - fields[j])
+                    for j, other in enumerate(points)
+                ))
+            return (*spatial, *internal)
+
+        radius, step = 0.79, 1e-5
+        points = tuple(radius * site for site in cp006.REFERENCE)
+        bases = ((cp006.BASIS, cp006.PROJECTED), (cp006.AUXILIARY_BASIS, cp006.AUXILIARY))
+        for field in (-0.13, 0.0, 0.13):
+            fields = tuple(complex(field * value) for value in cp006.COLLECTIVE)
+            for basis, coefficients in bases:
+                stiffness = cp006.stiffness(radius, field, coefficients)
+                embedded = [(*spatial, *internal) for spatial, internal in basis]
+                for col, (spatial, internal) in enumerate(basis):
+                    forces = [
+                        physical_forces(tuple(x + h * v for x, v in zip(points, spatial, strict=True)),
+                                        tuple(u + h * w for u, w in zip(fields, internal, strict=True)))
+                        for h in (-step, step)
+                    ]
+                    # Forces are minus the potential gradient. Compare in all eight
+                    # complex physical coordinates, including components outside the block.
+                    with self.subTest(field=field, auxiliary=basis is cp006.AUXILIARY_BASIS, column=col):
+                        for site, (minus, plus) in enumerate(zip(*forces, strict=True)):
+                            expected = sum(stiffness[row][col] * vector[site]
+                                           for row, vector in enumerate(embedded))
+                            self.assertLess(abs((minus - plus) / (2 * step) - expected), 5e-9)
+
     def test_edge_hessian_against_energy(self) -> None:
         radius, field = 0.79, 0.13
         bases = ((cp006.BASIS, cp006.PROJECTED), (cp006.AUXILIARY_BASIS, cp006.AUXILIARY))
@@ -95,15 +136,26 @@ class StandingWaveDetuning(unittest.TestCase):
         self.assertAlmostEqual(extrapolated, 1555/42408, delta=3e-7)
 
         # The centroid and parallel-field phases have larger fourth-order shifts.
-        # Check improvement on each grid, then extrapolate the finer-grid coefficients.
         tolerances = dict(shear=3e-7, breathing=3e-7, centroid_shift=6e-5,
                           parallel_field=6e-5, perpendicular_field=5e-7)
         for name, target in cp006.HALF_PHASE_PREDICTIONS.items():
             with self.subTest(branch=name):
-                for grid in (replay[::2], fine):
-                    branch_errors = [abs(row["half_detuning_coefficients"][name] - target) for row in grid]
-                    for current, next_error in zip(branch_errors, branch_errors[1:]):
-                        self.assertLess(next_error, current / 3)
-                coefficients = [row["half_detuning_coefficients"][name] for row in fine[-2:]]
-                self.assertAlmostEqual((4 * coefficients[1] - coefficients[0]) / 3, target,
+                fine_coeff = [row["half_detuning_coefficients"][name] for row in fine]
+                coarse_coeff = [row["half_detuning_coefficients"][name] for row in replay[::2]]
+                fine_errors = [abs(value - target) for value in fine_coeff]
+                coarse_errors = [abs(value - target) for value in coarse_coeff]
+                # With fourth-order RK4 and halved steps, 16/15 of the grid
+                # difference estimates the coarse integration error. Dividing
+                # phases by A² amplifies this error at the smallest amplitude.
+                grid_errors = [16 / 15 * abs(c - f) for c, f in zip(coarse_coeff, fine_coeff, strict=True)]
+                for i in range(1, len(fine)):
+                    self.assertLess(fine_errors[i], fine_errors[i - 1] / 3)
+                    coarse_bound = coarse_errors[i - 1] / 3
+                    endpoints = (i - 1, i)
+                    if any(coarse_errors[j] <= 2 * grid_errors[j] for j in endpoints):
+                        # Near the discretization error, cancellation can make a
+                        # raw coarse ratio spuriously small. Budget both endpoints.
+                        coarse_bound += grid_errors[i] + grid_errors[i - 1] / 3
+                    self.assertLess(coarse_errors[i], coarse_bound)
+                self.assertAlmostEqual((4 * fine_coeff[-1] - fine_coeff[-2]) / 3, target,
                                        delta=tolerances[name])

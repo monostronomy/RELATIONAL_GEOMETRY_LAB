@@ -11,6 +11,32 @@ def sideband_inverse(target_squared: Q, partner_squared: Q) -> Q:
 
 
 class ExactStandingWaveCoefficients(unittest.TestCase):
+    def test_equilibrium_shear_quartic_averages(self) -> None:
+        omega_squared = Q(1, 2)
+        g_squared, h_squared = Q(1, 4**2 * 3), Q(1, 8**2 * 3)
+
+        def averages(action_sq: Q, angular_sq: Q) -> tuple[Q, Q, Q]:
+            # Q in R-028 denotes |q|². Separate its mean from its 2ω harmonic.
+            mean_q_squared = (3 * action_sq - angular_sq) / (2 * omega_squared)
+            squared_mean_q = action_sq / omega_squared
+            mean_qp_squared = (action_sq - angular_sq) / 2
+            direct = angular_sq / 6 - mean_q_squared / 192
+            breathing = -g_squared / 2 * (
+                squared_mean_q + (mean_q_squared - squared_mean_q) / (1 - 4 * omega_squared)
+            )
+            shear = (-3 * h_squared / (2 * omega_squared) * mean_q_squared
+                     - 3 * h_squared / omega_squared**2 * (mean_qp_squared - angular_sq))
+            return direct, breathing, shear
+
+        # At unit action the linear polarization isolates J². Subtract it
+        # from the circular polarization to isolate L² in each contribution.
+        linear = averages(Q(1), Q(0))
+        circular = averages(Q(1), Q(1))
+        angular = tuple(c - j for c, j in zip(circular, linear, strict=True))
+        self.assertEqual(linear, (Q(-3, 192), Q(-1, 96), Q(-15, 192)))
+        self.assertEqual(angular, (Q(33, 192), Q(-1, 96), Q(21, 192)))
+        self.assertEqual((sum(linear), sum(angular)), (Q(-5, 48), Q(13, 48)))
+
     def test_five_half_period_shifts(self) -> None:
         # Each unfolded phase frequency is t*sqrt(d). The listed expected
         # half-return shifts are divided by sqrt(d) to keep arithmetic rational.
