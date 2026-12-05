@@ -140,6 +140,7 @@ The checkpoint indexes the current results and their assumptions. Each completed
 | Derivations, proofs and counterexamples | [Proofs](proofs/) |
 | Source checks and independent reviews | [Reviews](reviews/) |
 | Executable experiments, saved outputs and regression checks | [Experiments](experiments/) · [Data](data/) · [Tests](tests/) |
+| Planned public research reader and interactive figures | [Build plan and tickets](project_docs/buildplan.md) · [Acceptance evaluations](project_docs/site-evals.md) |
 
 ### Continue the research
 
