@@ -6,6 +6,10 @@ Read the [current checkpoint](CHECKPOINT.md) and [review record](reviews/CP-005.
 
 Use the analytic orbit in R-024, the Hamiltonian and its conserved quantities, and the six neutral variations explicitly identified in R-025. The circulating-wave proof uses a strict energy minimum at nonzero internal momentum. Standing waves have zero internal angular momentum and travel through states with different field norms, so that particular minimization requires a different argument here. [R-024](proofs/CP-005-standing.md) · [M-003](models/M-003.md) · [R-025](proofs/CP-005-floquet.md)
 
-**Other open work.** FAIL-003 asks for a rule that selects a Euclidean spectral flat from independently specified informational relations. R-020 gives a concrete test: a proposed rule must account for the four-site shared-label price after all pair and triple prices already agree. A separate choice of law is still required for initially coincident labels in M-002.
+R-026 proves that triangle symmetry keeps the two shear multipliers equal. Compute the first nonlinear term coupling these two modes in the return map after symmetry reduction. Check which phase combinations survive and control the remainder before drawing a conclusion about finite perturbations. FAIL-005 constructs states on the same return section with identical energy and both spins that are already outside the standing orbit. [Starting point](proofs/CP-005-floquet.md#r-026--the-shear-modes-stay-in-exact-resonance)
+
+When the next cycle closes, update the README's current research, evidence and open question alongside the checkpoint and ledger. [Public progress summary](README.md)
+
+**Other open work.** FAIL-003 asks for a rule that selects a Euclidean spectral flat from independently specified informational relations. R-020 gives a concrete test of whether a proposed rule accounts for the four-site shared-label price after all pair and triple prices already agree. A separate choice of law is still required for initially coincident labels in M-002.
 
 In the Relational Geometry Lab checkout on VPS3, run `git status --short --branch` and `python3 -m unittest discover -s tests -v`. The suite includes the previous barrier enclosures, the new exact exclusion of other symmetric triangular equilibria, and coordinate checks of the kite, tensor example and waves.
