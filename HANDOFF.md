@@ -1,13 +1,11 @@
-# Restart from CP-004
+# Restart from CP-005
 
-Read [CHECKPOINT.md](CHECKPOINT.md) and [R-012](proofs/CP-004.md). Q-006 is complete. An exact algebraic expression gives the energy barrier between the equilateral triangle with its center and the square. An optimal crossing passes through a convex kite with unequal vertical heights. [Review and numerical enclosures](reviews/CP-004.md)
+Read the [current checkpoint](CHECKPOINT.md) and [review record](reviews/CP-005.md). The four-site barrier dynamics, finite tensor price examples and reciprocal wave model are indexed there. The two gradient trajectories leaving the CP-004 critical kite converge to the triangle and square. M-003 supplies a separate Hamiltonian model with stable circulating waves and a family of standing waves whose geometry changes periodically.
 
-**Next question · Q-007.** At $t_*$, what are the signs of the Hessian eigenvalues at this kite? Determine whether it has exactly one unstable shape direction, and which deformations raise or lower the energy.
+**Q-018 · Next investigation.** Determine nonlinear orbital stability or instability of a sufficiently small nonzero standing wave in M-003 under general centered perturbations. Fix the amplitude and define distance to the orbit under time translation, spatial rotation and internal rotation. A perturbation may break equilateral symmetry or change polarization. First distinguish a drift along one of these symmetries from growth of a shape or internal mode.
 
-1. Use the unique root $\eta$ from R-012 to reconstruct the four sites, center them, normalize inertia to one and multiply by their unit-inertia reward to obtain the optimal scale.
-2. Work inside the strict convex chamber. Verify stationarity of the full objective and compute its second variation. Remove translations, identify the rotation and radial modes, and split the remaining four-dimensional shape space using reflection symmetry.
-3. Certify the signs, including any additional zero modes. Compare the unstable directions with the path through the kite.
+Use the analytic orbit in R-024, the Hamiltonian and its conserved quantities, and the six neutral variations explicitly identified in R-025. The circulating-wave proof uses a strict energy minimum at nonzero internal momentum. Standing waves have zero internal angular momentum and travel through states with different field norms, so that particular minimization requires a different argument here. [R-024](proofs/CP-005-standing.md) · [M-003](models/M-003.md) · [R-025](proofs/CP-005-floquet.md)
 
-The active model assumes planar Euclidean distances, width and the calibrated M-002 objective. The local calculation takes place in a smooth region of that objective. [M-002](models/M-002.md)
+**Other open work.** FAIL-003 asks for a rule that selects a Euclidean spectral flat from independently specified informational relations. R-020 gives a concrete test: a proposed rule must account for the four-site shared-label price after all pair and triple prices already agree. A separate choice of law is still required for initially coincident labels in M-002.
 
-In the Relational Geometry Lab checkout on VPS3, run `git status --short --branch` and `python3 -m unittest discover -s tests -v`. The suite includes the CP-004 rational inequalities and the CP-002 numerical replay.
+In the Relational Geometry Lab checkout on VPS3, run `git status --short --branch` and `python3 -m unittest discover -s tests -v`. The suite includes the previous barrier enclosures, the new exact exclusion of other symmetric triangular equilibria, and coordinate checks of the kite, tensor example and waves.

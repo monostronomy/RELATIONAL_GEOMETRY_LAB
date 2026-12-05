@@ -220,4 +220,21 @@ CP-002 continued the founding checkpoint with four-site competing interactions.
 
 - **Q-006 · resolved.** DEF-007 defines the barrier after optimizing scale. R-011 proves the least cost of touching the hull boundary. R-012 proves the exact barrier of $0.0177474839317\ldots$ and constructs a path attaining it at a convex kite. [Proof and coordinates](proofs/CP-004.md)
 - **REV-003, SRC-009.** Independent research contexts checked the minimax argument and equality conditions. The numerical enclosures have a standard-library rational certificate. [Review and source](reviews/CP-004.md) · [Certificate](tests/test_cp004.py)
-- **Q-007 · open.** Determine the Hessian signature and unstable directions of the critical kite at its optimal scale. [Current checkpoint](CHECKPOINT.md) · [First calculation](HANDOFF.md)
+- **Q-007** asked for the Hessian signature and unstable directions of the critical kite. See CP-005 below.
+
+## 13. CP-005 cycle index
+
+| Question | Outcome |
+| --- | --- |
+| Q-004 · resolved for M-003 | DEF-008, R-016 and R-017 give a reciprocal graph wave, its integrals, an amplitude-dependent equilibrium radius and internal modes that move the sites. [Coupled model](models/M-003.md) |
+| Q-007 · resolved | R-013 finds the unique downhill shape mode at the critical kite. [Stationarity and Hessian](proofs/CP-005-kite.md) |
+| Q-008 · resolved | R-014 and CE-002 give a compatible four-party spectral system with non-Euclidean wires. [Functional and witness](proofs/CP-005-prices.md) |
+| Q-009 · resolved for distinct initial sites | R-015 gives unique continuation, finite-time separation and a crossing through a hull change. CE-003 gives incompatible departures from an initial full collision under a specified differential inclusion. [Flow](proofs/CP-005-flow.md) |
+| Q-010 and Q-011 · resolved | R-018 characterizes dimension and realizability in the singleton family. R-020 separates finite pair and triple agreement from a Euclidean flat extension by an exact four-site price gap. [Proofs](proofs/CP-005-realization.md) |
+| Q-012 and Q-013 · resolved | R-019 gives small-amplitude constrained stability of the circulating wave. R-021 gives orbital stability for every finite amplitude, including nearby momentum levels. [R-019](models/M-003.md#r-019--orbital-stability-at-small-nonzero-amplitude) · [R-021](proofs/CP-005-amplitude.md) |
+| Q-014 · resolved | R-022 proves convergence of every distinct-data descent and classifies its only possible limiting collision. [Finite length and limits](proofs/CP-005-convergence.md) |
+| Q-015 · resolved | R-023 identifies the triangle and the square as the two destinations of the barrier kite's unstable manifold. [Branches and root certificate](proofs/CP-005-destinations.md) |
+| Q-016 · resolved near zero amplitude | R-024 constructs periodic scalar standing waves and computes their frequency and geometric response. [Shooting proof](proofs/CP-005-standing.md) |
+| Q-017 · resolved at the linear level near zero amplitude | R-025 determines the full centered Floquet spectrum's stability and identifies three neutral drift directions. [Floquet proof](proofs/CP-005-floquet.md) |
+
+REV-004 records independent mathematical review, reproducible checks and the scope of SRC-010 to SRC-016. Q-018 asks about nonlinear orbital stability of the standing waves. FAIL-003 remains open for a law selecting the Euclidean spectral input. [Review record](reviews/CP-005.md) · [Current checkpoint](CHECKPOINT.md)

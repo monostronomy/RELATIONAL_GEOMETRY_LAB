@@ -50,7 +50,7 @@ A primary inspiration is the paper:
 
 **OpenAI. *Euclidean geometry in the asymptotic spectrum of tensors*. November 24, 2026.**
 
-The paper establishes a relationship between tensor spectral invariants and Euclidean geometry. In its compatible spectral price systems, the price of a binary wire between two sites equals their Euclidean distance. A common label with \(q\) possible values, shared among a finite set of sites \(S\), has price
+The paper establishes a relationship between tensor spectral invariants and Euclidean geometry. On a Euclidean spectral flat, the price of a binary wire between two sites equals their Euclidean distance. A common label with \(q\) possible values, shared among a finite set of sites \(S\) on that flat, has price
 
 $$
 H(\Delta_S(q)) = W(S)\log_2 q,
@@ -64,7 +64,7 @@ RGL uses this work as a starting point, alongside established results in convex 
 
 ## Initial research state
 
-**Current checkpoint.** Four planar sites have two lowest-energy shapes at the crossing of the width and pair rewards. One is an equilateral triangle with its fourth site at the center, the other a square. CP-004 proves that any continuous change between them costs at least 0.0177474839317... above their common energy. An explicit path attains that rise at a convex kite, after the central site has crossed the triangle's edge. [Proof and next question](CHECKPOINT.md)
+**Current checkpoint.** CP-005 constructs a four-site model in which a wave changes the triangle that supports it. A circulating wave holds the triangle at an amplitude-dependent radius. A standing wave makes the radius oscillate twice per field cycle. A separate tensor example shows that identical finite wire distances and three-site shared-label prices can give different four-site prices. The mechanisms that select a Euclidean spectral flat remain open. [Results, proofs and open questions](CHECKPOINT.md)
 
 The founding research ledger records checkpoint **CP-001**. The following are starting results and baseline constructions, not claims of unprecedented mathematics.
 
