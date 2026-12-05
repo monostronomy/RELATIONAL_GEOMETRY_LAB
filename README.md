@@ -29,7 +29,7 @@ In a four-site planar model, a wave can change the geometry that determines its 
 
 **Open question Q-018.** Will a small standing wave remain close to its orbit after a finite perturbation that breaks triangle symmetry? The two modes that shear the triangle stay in exact $1:1$ resonance. Nearby sheared states can have the same energy and angular momenta as the standing wave. The next calculation asks how those shear modes interact beyond linear order. [Resonance and obstruction](proofs/CP-005-floquet.md#r-026--the-shear-modes-stay-in-exact-resonance) · [Research handoff](HANDOFF.md)
 
-CP-005 answers Q-004 and Q-007 through Q-017 within the stated models. The written proofs, independent reviews and 15 standard-library tests cover different parts of the evidence. The full proofs have yet to be checked in a proof assistant. [Checkpoint by question](CHECKPOINT.md) · [Review and reproduction instructions](reviews/CP-005.md) · [Checkpoint history](CHANGELOG.md)
+CP-005 answers Q-004 and Q-007 through Q-017 within the stated models. The written proofs, independent reviews and 17 standard-library tests cover different parts of the evidence. The full proofs have yet to be checked in a proof assistant. [Checkpoint by question](CHECKPOINT.md) · [Review and reproduction instructions](reviews/CP-005.md) · [Checkpoint history](CHANGELOG.md)
 
 ## Research direction
 
