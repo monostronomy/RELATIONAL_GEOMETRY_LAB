@@ -64,7 +64,7 @@ RGL uses this work as a starting point, alongside established results in convex 
 
 ## Initial research state
 
-**Current checkpoint.** CP-003 classifies the lowest-energy configurations of four free planar labels as the model shifts from rewarding hull width to rewarding all six distances. An equilateral triangle with its fourth site at the center wins below pair weight 0.737399124..., the square wins above it, and exactly those two shapes tie at the crossing. [Proof and next question](CHECKPOINT.md)
+**Current checkpoint.** Four planar sites have two lowest-energy shapes at the crossing of the width and pair rewards. One is an equilateral triangle with its fourth site at the center, the other a square. CP-004 proves that any continuous change between them costs at least 0.0177474839317... above their common energy. An explicit path attains that rise at a convex kite, after the central site has crossed the triangle's edge. [Proof and next question](CHECKPOINT.md)
 
 The founding research ledger records checkpoint **CP-001**. The following are starting results and baseline constructions, not claims of unprecedented mathematics.
 
