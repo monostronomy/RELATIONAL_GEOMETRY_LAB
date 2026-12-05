@@ -253,6 +253,17 @@ REV-004 records independent mathematical review, reproducible checks and the sco
 | Q-024 · resolved | R-034 obtains every prescribed polynomial confinement time by shrinking the amplitude range. Outside a countable dense set a fixed amplitude works for all prescribed powers. [Quantifiers and resonance set](proofs/CP-006-arbitrary-order.md) |
 | Q-025 · resolved | R-035 bounds nonzero integer combinations of the five phases away from integers by an amplitude-dependent inverse power for almost every small amplitude, for each exponent greater than 33. [Small divisors](proofs/CP-006-small-divisors.md) |
 | Q-026 · resolved | R-036 proves confinement for at least $\exp(c_A\delta^{-1/70})$ time in both directions at almost every sufficiently small fixed amplitude. [Analytic normalization](proofs/CP-006-effective.md) |
-| Q-027 · open | Which nonlinear terms survive at the exceptional waves with rational shear phase, and what do their coefficients imply for the dynamics? [Explicit family and first calculation](HANDOFF.md) |
+| Q-027 · open | Which nonlinear terms survive at the exceptional waves with rational shear phase, and what do their coefficients imply for the dynamics? CP-007 below classifies the first permitted pure shear term. [Explicit family](proofs/CP-007-resonance.md) |
 
 REV-005 records independent derivations and the scope of SRC-017 to SRC-020. EXP-003 measures all five shifts at four amplitudes and two resolutions. The mathematical time bounds come from the return-map estimates. [Review and experiment](reviews/CP-006.md) · [Raw data](data/EXP-003.json) · [Current checkpoint](CHECKPOINT.md)
+
+## 15. CP-007 cycle index
+
+| Question | Outcome |
+| --- | --- |
+| Q-027 · partial | R-037 finds the first pure shear terms capable of changing total shear action at the rational-shear waves $A_q$. FAIL-006 constructs reversible symplectic maps with identical lower jets and different allowed coefficients. The actual M-003 coefficient and full-space consequences remain open. [Proof and comparison](proofs/CP-007-resonance.md) |
+| Q-028 · resolved | R-038 bounds the low-order phase divisors uniformly in all small amplitudes up to height proportional to $A^{-1/2}$. General disturbances have a polynomial confinement time with at least that order of growth in its exponent. [Elementary estimate](proofs/CP-007-cutoff.md) |
+| Q-029 · resolved for the stated exponents | R-039 raises this cutoff to a constant times $A^{-2/(3+\eta)}$ for every $\eta>0$. R-040 proves the generic dual divisor bound for every $\tau>5$ and, using R-036, confinement for $\exp(c\delta^{-p})$ time for each $0<p<1/12$. [Finite-order arithmetic](proofs/CP-007-cutoff.md) · [Generic arithmetic](proofs/CP-007-generic.md) |
+| Q-030 · open | Can cancellation between successive canonical changes of variables improve the time bound for a general perturbation? [First estimate to test](HANDOFF.md) |
+
+REV-006 records checks of the model-specific calculations and the hypotheses of SRC-021 to SRC-023. The sharper arithmetic does not settle Q-018. [Review record](reviews/CP-007.md) · [Current checkpoint](CHECKPOINT.md)
