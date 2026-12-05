@@ -1,6 +1,6 @@
 # Research checkpoints
 
-- **CP-007** · At almost every small standing-wave amplitude, the general confinement time reaches $\exp(c\delta^{-p})$ for each $0<p<1/12$. Every small amplitude has an explicit lower bound on the polynomial exponent, even at exact resonance. [Current checkpoint](CHECKPOINT.md) · [Proof](proofs/CP-007-generic.md) · [Review](reviews/CP-007.md)
+- **CP-007** · At almost every small standing-wave amplitude, the general confinement time reaches $\exp(c\delta^{-p})$ for each $0<p<1/6$. Every small amplitude has an explicit lower bound on the polynomial exponent, even at exact resonance. [Current checkpoint](CHECKPOINT.md) · [Proof](proofs/CP-007-effective.md) · [Review](reviews/CP-007.md)
 - **CP-006** · All-time stability within the equilateral standing-wave family and stretched-exponential confinement of general disturbances at almost every small amplitude. EXP-003 checks all five frequency shifts. [Cycle index](relational_geometry_research_ledger.md#14-cp-006-cycle-index) · [Proof](proofs/CP-006-effective.md) · [Experiment and review](reviews/CP-006.md)
 - **CP-005** · Wave-driven geometry, the kite's unstable direction, convergence of four-site descent, and the limits of inferring collective tensor prices from wire distances. [Results and review](reviews/CP-005.md)
 - **CP-004** · Exact energy barrier between the two crossing minimizers, the compulsory convex kite, and the lower cost of reaching the hull boundary. [Proof](proofs/CP-004.md)
