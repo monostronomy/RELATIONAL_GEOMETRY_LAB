@@ -2,7 +2,7 @@
 
 import unittest
 from itertools import combinations
-from math import atan2, cos, pi, sin, sqrt
+from math import atan2, cos, log2, pi, sin, sqrt
 
 from experiments import cp002 as model
 
@@ -98,6 +98,72 @@ class ResearchChecks(unittest.TestCase):
                 price = sum(weights_real[i] for i in indices)
                 self.assertAlmostEqual(price - width, interior if k == 4 else 0)
 
+    def test_dimension_and_negative_direction_from_wire_prices(self) -> None:
+        for weights, positive, negative in (
+            ((1, 1), 1, 0), ((1, 2, 3), 2, 0), ((1, 1, 1, 1), 3, 0),
+            ((2 / sqrt(3) - 1, 1, 1, 1), 2, 0), ((0.05, 1, 1, 1), 2, 1),
+            ((0, 0, 0, 0), 0, 0), ((0, 0, 1, 2), 1, 0), ((0, 1, 1, 1), 2, 1),
+            ((1, 1, 1, 1, 1), 4, 0), ((0.01, 1, 1, 1, 1), 3, 1),
+        ):
+            with self.subTest(weights=weights):
+                n = len(weights)
+                squared = [
+                    [0.0 if i == j else (a + b)**2 for j, b in enumerate(weights)]
+                    for i, a in enumerate(weights)
+                ]
+                means = [sum(row) / n for row in squared]
+                grand_mean = sum(means) / n
+                gram = [
+                    [(means[i] + means[j] - grand_mean - val) / 2 for j, val in enumerate(row)]
+                    for i, row in enumerate(squared)
+                ]
+                spectrum = eigenvalues(gram)
+                self.assertEqual(sum(value > 1e-10 for value in spectrum), positive)
+                self.assertEqual(sum(value < -1e-10 for value in spectrum), negative)
+                if min(weights) > 0:
+                    curvatures = [1 / weight for weight in weights]
+                    criterion = sum(curvatures)**2 - (n - 2) * sum(k*k for k in curvatures)
+                    self.assertEqual(criterion < -1e-9, negative == 1)
+                if weights == (0, 1, 1, 1):
+                    for actual, target in zip(spectrum, (-0.25, 0, 2, 2), strict=True):
+                        self.assertAlmostEqual(actual, target)
+
+    def test_circulating_wave_in_full_site_equations(self) -> None:
+        def derivative(state: model.Points) -> model.Points:
+            points, fields = state[:4], state[4:8]
+            velocities = state[8:]
+            # The existing chamber routine uses unit width reward; calibrate it to E_W.
+            center = model.centroid(points)
+            unit_descent = model.triangle_field(points)
+            forces = []
+            wave_forces = []
+            for i, point in enumerate(points):
+                attraction = center - point
+                width_force = unit_descent[i] - attraction
+                forces.append(attraction + (2 / sqrt(3)) * width_force - sum(
+                    (point - other) * abs(fields[i] - fields[j])**2
+                    for j, other in enumerate(points)
+                ))
+                wave_forces.append(-sum(
+                    (1 + abs(point - other)**2) * (fields[i] - fields[j])
+                    for j, other in enumerate(points)
+                ))
+            return (*velocities, *forces, *wave_forces)
+
+        points = tuple(n / 2 for n in model.TRIANGLE) + (0j,)
+        fields = (0.25 + 0j, 0.25 + 0j, 0.25 + 0j, -0.75 + 0j)
+        frequency = sqrt(5)
+        state: model.Points = (*points, *fields, *(0j for _ in points),
+                               *(1j * frequency * u for u in fields))
+        steps = 128
+        for quarter in range(1, 5):
+            for _ in range(steps):
+                state = model.rk4_step(state, derivative, pi / (2 * frequency * steps))
+            phase = (1j)**quarter
+            expected = (*points, *(phase*u for u in fields), *(0j for _ in points),
+                        *(1j * frequency * phase * u for u in fields))
+            self.assertLess(max(abs(x - y) for x, y in zip(state, expected, strict=True)), 1e-8)
+
     def test_amended_energy_curvature(self) -> None:
         # Evaluate the lowest centered eigenvalue from all six perturbed edges.
         shift = 0.21 + 0.13j
@@ -144,13 +210,14 @@ class ResearchChecks(unittest.TestCase):
                 complex(transverse.imag, -stiffness * transverse.real),
             )
 
+        errors = []
         for amplitude in (0.1, 0.05, 0.025):
             with self.subTest(amplitude=amplitude):
                 epsilon = amplitude**2
                 initial_radius = 1 - (20 / 31) * epsilon
                 frequency = sqrt(8) * (1 - (61 / 186) * epsilon)
                 state: model.Points = (complex(initial_radius), complex(amplitude), 1j * frequency)
-                steps = 128
+                steps = 256
                 dt = pi / (2 * frequency * steps)
                 for _ in range(steps):
                     state = model.rk4_step(state, derivative, dt)
@@ -166,3 +233,10 @@ class ResearchChecks(unittest.TestCase):
                 transverse = state[2]
                 self.assertAlmostEqual(transverse.real, -2 * pi * epsilon / 93,
                                        delta=4 * epsilon**2)
+                errors.append((abs(radius.imag), abs(field.real),
+                               abs(initial_radius - radius.real - 4 * epsilon / 93),
+                               abs(transverse.real + 2 * pi * epsilon / 93)))
+        # Halving A should reduce quartic errors by about 16 and quintic errors by 32.
+        for coarse, fine in zip(errors, errors[1:]):
+            for before, after, order in zip(coarse, fine, (4, 5, 4, 4), strict=True):
+                self.assertGreater(log2(before / after), order - 0.25)

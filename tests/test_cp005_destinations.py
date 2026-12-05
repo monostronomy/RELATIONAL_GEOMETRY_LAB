@@ -1,4 +1,4 @@
-"""Exact exclusion of further symmetric triangular equilibria in R-023 (MIT)."""
+"""Exact exclusion of additional symmetric triangular equilibria in R-023 (SPDX-License-Identifier: MIT)."""
 
 import unittest
 from collections.abc import Callable
