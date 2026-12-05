@@ -64,7 +64,7 @@ RGL uses this work as a starting point, alongside established results in convex 
 
 ## Initial research state
 
-**Current checkpoint.** CP-002 proves that four free planar labels can settle into an equilateral triangle with the fourth at its center under a collective-width objective. A scale-matched six-pair objective has a cubic saddle at the same shape. [Proofs and next question](CHECKPOINT.md)
+**Current checkpoint.** CP-003 classifies the lowest-energy configurations of four free planar labels as the model shifts from rewarding hull width to rewarding all six distances. An equilateral triangle with its fourth site at the center wins below pair weight 0.737399124..., the square wins above it, and exactly those two shapes tie at the crossing. [Proof and next question](CHECKPOINT.md)
 
 The founding research ledger records checkpoint **CP-001**. The following are starting results and baseline constructions, not claims of unprecedented mathematics.
 
@@ -78,7 +78,7 @@ The founding research ledger records checkpoint **CP-001**. The following are st
 
 The initial model's failure to sustain nontrivial geometry is retained as a constraint on subsequent investigations. R-004 motivates the examination of collective interactions, but does not establish that collective prices contain information beyond the complete Euclidean distance matrix or that they automatically generate stability.
 
-**Question carried forward from CP-001:** Can collective informational constraints, competing interactions, or conservation mechanisms support nontrivial persistent geometry? CP-002 resolves a four-site instance of M-002 and records where the global shape selection question remains open.
+**Question carried forward from CP-001:** Can collective informational constraints, competing interactions, or conservation mechanisms support nontrivial persistent geometry? CP-002 gives a locally attracting triangle in M-002. CP-003 determines exactly when that triangle also minimizes globally.
 
 See the [research ledger](relational_geometry_research_ledger.md) for definitions, assumptions, derivations, limitations, and reproduction code. Later checkpoints may supersede the initial research state summarized here.
 

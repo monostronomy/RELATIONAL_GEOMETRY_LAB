@@ -1,13 +1,13 @@
-# Restart from CP-002
+# Restart from CP-003
 
-Monostronomy (Mono) is the human collaborator. Open the Relational Geometry Lab checkout in a fresh session and use this restart prompt:
+Read [the checkpoint](CHECKPOINT.md) and [R-009 and R-010](proofs/CP-003.md). Q-005 is settled for four free planar sites, including the hull boundaries. Below the crossing the triangle with its central fourth site minimizes. Only that shape and the square tie at the crossing. Above it the square minimizes.
 
-> Read HANDOFF.md and CHECKPOINT.md. Verify the checkout and current branch. Resume from Q-005. Test whether an asymmetric four-site planar configuration beats the equilateral triangle and optimized square at their energy crossing. Preserve any witness, bound or failed search with its assumptions.
+**Next question · Q-006.** Bound the energy barrier at $t_*$. Work with continuous paths of centered unit-inertia shapes joining the triangle and center to a square. Allow either orientation and any labeling at the endpoints. Along a path $x(s)$ the best energy after scaling each configuration is $-F_{t_*}(x(s))^2/2$. The barrier is the infimum over paths of their maximum energy above $-3/2$.
 
-**Working state.** CP-002 is complete. R-005 through R-008 establish the minimum, local attraction, a pairwise cubic saddle, and a parameter range where a locally attracting triangle is beaten by a square. See [the checkpoint](CHECKPOINT.md), [model](models/M-002.md), [proof](proofs/CP-002.md) and [independent review](reviews/CP-002.md). The [raw experiment](data/EXP-002.json) and the signed path in R-007 give numerical starting checks.
+1. Construct a continuous path and bound its maximum energy. If coordinates are linearly interpolated before normalization, check that their inertia stays positive.
+2. Bound the reward where a site first leaves the triangle interior. The triangle proof gives explicit bounds for barycentric support of size one or two. Account for a degenerate outer triangle at first exit.
+3. Record both bounds and their gap. An optimal path requires a matching lower bound over all paths.
 
-**First calculation.** At the exact crossing from R-008, center a candidate and normalize its inertia to one. Evaluate the calibrated reward. A value strictly greater than the square root of three beats both reference shapes after optimizing scale. Seek an exact or certified witness before treating a small floating-point excess as a counterexample. The saved lattice excess in energy magnitude is about two parts in ten quadrillion.
+The model and the static energy allow coincident sites. A continuous path of configurations for Q-006 requires no choice of a gradient-flow continuation at a collision. [M-002](models/M-002.md) · [Independent review and source scope](reviews/CP-003.md)
 
-**Repository check.** Run `git status --short --branch`, then `python3 -m unittest discover -s tests -v`. The standard library suffices. CI checks Python 3.11 and 3.14. For the producing run, use `python3 -I experiments/cp002.py`. The repository itself is the publication target for this cycle.
-
-**Open items.** Q-005 permits all planar shapes. Rules for evolution through collisions, an informational source for the initial geometry, and oscillatory feedback are separate investigations. A Lean proof and a complete originality search remain open. The pull request records CI and the independent branch review. [CP-002 integration record](https://github.com/monostronomy/RELATIONAL_GEOMETRY_LAB/pull/2)
+In the Relational Geometry Lab checkout on VPS3, verify the branch with `git status --short --branch` and replay the numerical baseline with `python3 -m unittest discover -s tests -v`. CP-003 itself is an analytic proof.
