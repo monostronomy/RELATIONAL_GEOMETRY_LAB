@@ -280,3 +280,7 @@ This companion checkpoint studies Q-031 at $A=1/50$ in full centered phase space
 | R-041C · DERIVED | For $A=1/50$, any centered disturbance $\delta\le10^{-6}$ tracks the reference within $100\delta$ for $|s|\le8$. At $\delta\le10^{-3}$ the interior label is retained for all time with explicit distortion bounds. [Tracking proof](proofs/CP-007A-wave.md#r-041c--tracking-a-full-disturbance-for-eight-time-units) |
 
 REV-006A records independent adversarial calculations and exact arithmetic checks. Extending tracking at the same tolerance and deciding Q-018 remain open. [Review](reviews/CP-007A.md) · [Handoff](HANDOFF.md)
+
+## 17. CP-007B cycle index
+
+For Q-031 at $A=1/50$ and $\delta\le10^{-6}$, R-041D (**DERIVED**) guarantees fixed-orientation tracking to $100\delta$ through 99.9 units of model time in each direction. With the spatial orientation aligned at each observation, the error is at most $87\delta$ through 150. R-041E (**DERIVED**, with a counterexample to uniform fixed-orientation tracking at 99.99) uses the exact angular variational equation and an average over starting phases. A tiny initial rotation and spin can produce the required drift. REV-006B records independent proof review and rational arithmetic checks. Extending the spatially aligned bound and deciding Q-018 remain open. [R-041D](proofs/CP-007B-tracking.md) · [R-041E](proofs/CP-007B-spin.md) · [REV-006B](reviews/CP-007B.md) · [Checkpoint](CHECKPOINT.md)

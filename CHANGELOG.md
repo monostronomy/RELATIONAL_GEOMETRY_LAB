@@ -1,5 +1,7 @@
 # Research checkpoints
 
+- **CP-007B** · For the specified standing wave, fixed-orientation tracking holds through 99.9 model time units and can fail by 99.99 due to spatial spin. Aligning only the spatial orientation permits tracking through 150. [Tracking](proofs/CP-007B-tracking.md) · [Obstruction](proofs/CP-007B-spin.md) · [Review](reviews/CP-007B.md)
+
 - **CP-007A** · The $A=0.02$ standing wave tracks a general disturbance for eight model time units in each direction at a stated tolerance. A sharp energy threshold also protects the triangle's interior label for all time. [Specified-wave result](proofs/CP-007A-wave.md) · [Sharp threshold](proofs/CP-007A-hull.md) · [Review](reviews/CP-007A.md)
 
 - **CP-007** · At almost every small standing-wave amplitude, the general confinement time reaches $\exp(c\delta^{-p})$ for each $0<p<1/6$. Every small amplitude has an explicit lower bound on the polynomial exponent, even at exact resonance. [Current checkpoint](CHECKPOINT.md) · [Proof](proofs/CP-007-effective.md) · [Review](reviews/CP-007.md)
