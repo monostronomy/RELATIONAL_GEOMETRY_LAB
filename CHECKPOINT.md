@@ -1,8 +1,12 @@
-# CP-007A · A specified standing wave and the energy for edge contact
+# CP-007B · How long can a disturbed standing wave track the original?
+
+**CYCLE-007B · 2026-12-06 UTC.** At $A=1/50$, every centered disturbance of ordinary phase-space size $\delta\le10^{-6}$ stays within $100\delta$ of the original wave, with orientation and starting phase fixed, for $|s|\le99.9$. At time $99.99$ this fails for some starting phase and arbitrarily small disturbances that add spatial rotation. Aligning only the spatial orientation at each comparison time gives a separate guarantee of $87\delta$ for $|s|\le150$. R-041D and R-041E have independent handwritten review. Formal verification and all-time orbital stability (Q-018) remain open. [Lower bounds](proofs/CP-007B-tracking.md) · [Upper obstruction](proofs/CP-007B-spin.md) · [Verification and run record](reviews/CP-007B.md)
+
+**Next.** Extend the rotation-aligned estimate beyond 150 at the same amplitude, initial disturbance and $100\delta$ tolerance. For a return-map approach, record which phase and rotational adjustments the estimate permits. [Handoff](HANDOFF.md)
+
+## CP-007A · A specified standing wave and the energy for edge contact
 
 **CYCLE-007A · 2026-12-06 UTC.** At amplitude $A=1/50$, a disturbance of ordinary centered phase-space size $\delta\le10^{-6}$ stays within $100\delta$ of the same-phase standing wave through eight model time units in either direction. This exceeds three full periods. If the disturbance is at most $10^{-3}$, the same label stays inside the triangle for all time, all three outer lengths stay within $0.106$ of $\sqrt3$, and the interior site stays within $0.071$ of the outer centroid. R-041A gives the sharp boundary threshold $7/90$ above the ground energy. R-041B constructs the specified orbit and identifies the branch. R-041C proves the finite-time bound without a return-map phase assumption. Two independent mathematical reviews checked the handwritten proofs. Formal verification is open. [Hull proof](proofs/CP-007A-hull.md) · [Wave proof](proofs/CP-007A-wave.md) · [Review and resource record](reviews/CP-007A.md)
-
-**Next.** Extend the same $100\delta$ tracking guarantee past eight time units at the stated amplitude and disturbance size. Q-031 now has an explicit baseline for a comparison with validated return-map calculations. Q-018 still asks for all-time orbital stability in the full phase space. [Handoff](HANDOFF.md)
 
 ## CP-007 · Exceptional standing waves and generic confinement
 
@@ -15,7 +19,7 @@ A generic small M-003 standing wave survives every sufficiently small centered d
 | Q-028 · What time bound covers every amplitude? | R-038 gives $c_A\delta^{-\lfloor a A^{-1/2}\rfloor}$ for every sufficiently small wave, including exact resonances. Along the rational family the guaranteed exponent grows at least as $q^{1/4}$ up to a constant. [Elementary cutoff](proofs/CP-007-cutoff.md) |
 | Q-029 · How strong are the phase bounds? | R-039 uses Schmidt's theorem to raise the all-amplitude exponent to $\lfloor a_\eta A^{-2/(3+\eta)}\rfloor$ for each $\eta>0$. R-040 uses an algebraic point in the affine span of the phase curve and Kleinbock's theorem to prove a generic divisor bound for every $\tau>5$. R-036 first gives time exponents below $1/12$. R-041 improves this in Q-030. The endpoint divisor bound at $\tau=5$ remains undetermined. [All amplitudes](proofs/CP-007-cutoff.md) · [Almost every amplitude](proofs/CP-007-generic.md) |
 | Q-030 · Can the nonlinear estimate improve? | R-041 controls the difference of the two canonical flows before estimating their errors. Summing the coefficients removed gives time exponent $1/(\tau+1)$, hence every $0<p<1/6$ at almost every small amplitude. [Cancellation and proof](proofs/CP-007-effective.md) |
-| Q-031 · Explicit baseline obtained in CP-007A | Eight time units in each direction at $A=1/50$ and $\delta\le10^{-6}$. The finite-degree resonance and sharper return-map estimates remain open. [Constants and proof](proofs/CP-007A-wave.md) |
+| Q-031 · Fixed-orientation horizon bracketed in CP-007B | Tracking to $100\delta$ is guaranteed through 99.9 and can fail by 99.99. Spatial alignment permits at least 150 units. The finite-degree resonance calculation remains open. [Tracking](proofs/CP-007B-tracking.md) · [Obstruction](proofs/CP-007B-spin.md) |
 
 **Earlier results.** CP-006 settled Q-019 through Q-026 within their stated scopes. R-027 to R-036 cover shear and other phase shifts, nonlinear coefficients, all-time equilateral stability, and full-space confinement. EXP-003 tests all five phase shifts at two resolutions. CP-001 to CP-005 cover geometry reconstruction, four-site minimizers, the transition barrier, descent, tensor prices and wave construction. [Ledger](relational_geometry_research_ledger.md) · [History](CHANGELOG.md) · [EXP-003 and REV-005](reviews/CP-006.md)
 
