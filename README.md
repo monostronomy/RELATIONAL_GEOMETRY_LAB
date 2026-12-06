@@ -17,7 +17,9 @@ The laboratory is an experiment in both mathematics and the process of mathemati
 
 The aim is not to defend a predetermined theory. It is to discover what becomes mathematically possible when these ideas are investigated together.
 
-## Current research · CP-007 · December 5, 2026
+## Current research · CP-007A · December 6, 2026
+
+At the specific standing-wave amplitude $A=0.02$, a centered disturbance of size $\delta\le10^{-6}$ stays within $100\delta$ of the wave for eight model time units in either direction, more than three full periods. For disturbances up to $10^{-3}$, the fourth site stays inside the triangle for all time. The exact energy needed for that site to touch an edge is $7/90$ above the resting triangle. Tracking the full oscillation for all time under general disturbances remains open. [Specified-wave proof](proofs/CP-007A-wave.md) · [Edge contact and equality case](proofs/CP-007A-hull.md) · [Independent review](reviews/CP-007A.md)
 
 A standing wave makes a triangle expand and contract twice per field cycle in the four-site model M-003. How long can that motion survive a disturbance that distorts the triangle or changes its field? At almost every sufficiently small wave amplitude, a disturbance stays close for a time that grows faster than every fixed inverse power of its size. Within the equilateral family, it stays close for all time. Time is measured in the model's dimensionless units. Distance to the standing wave allows changes of wave phase and orientation. [Model and assumptions](models/M-003.md) · [Standing-wave construction](proofs/CP-005-standing.md)
 

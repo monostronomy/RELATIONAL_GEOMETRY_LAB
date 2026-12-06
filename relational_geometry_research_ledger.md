@@ -268,3 +268,15 @@ REV-005 records independent derivations and the scope of SRC-017 to SRC-020. EXP
 | Q-031 · open | Give an explicit, certified physical-time bound for a prescribed disturbance at a specific wave, starting with $A=0.02$. [First calculation](HANDOFF.md) |
 
 REV-006 records checks of the model-specific calculations and the hypotheses of SRC-021 to SRC-023. The sharper arithmetic does not settle Q-018. [Review record](reviews/CP-007.md) · [Current checkpoint](CHECKPOINT.md)
+
+## 16. CP-007A cycle index
+
+This companion checkpoint studies Q-031 at $A=1/50$ in full centered phase space. Its suffixed identifiers keep the specified-wave interval investigation free to continue independently.
+
+| Result | Outcome |
+| --- | --- |
+| R-041A · DERIVED | The least Hamiltonian energy for the interior site to reach an edge is $7/90$ above the triangle ground state. Threshold contact is a tangency, and each higher energy admits a crossing. [Proof and equality configuration](proofs/CP-007A-hull.md) |
+| R-041B · DERIVED | A first-zero shooting bracket gives a scalar periodic wave at every $0<4A^2/3<1$. For $0<4A^2/3\le1/1000$ the root in the bracket is unique and belongs to the R-024 branch, including $A=1/50$. [Construction](proofs/CP-007A-wave.md#r-041b--an-explicit-shooting-bracket) |
+| R-041C · DERIVED | For $A=1/50$, any centered disturbance $\delta\le10^{-6}$ tracks the reference within $100\delta$ for $|s|\le8$. At $\delta\le10^{-3}$ the interior label is retained for all time with explicit distortion bounds. [Tracking proof](proofs/CP-007A-wave.md#r-041c--tracking-a-full-disturbance-for-eight-time-units) |
+
+REV-006A records independent adversarial calculations and exact arithmetic checks. Extending tracking at the same tolerance and deciding Q-018 remain open. [Review](reviews/CP-007A.md) · [Handoff](HANDOFF.md)
